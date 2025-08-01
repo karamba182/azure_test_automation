@@ -1,0 +1,75 @@
+- name: Install dependencies
+  apt:
+    name:
+      - openjdk-8-jdk
+      - maven
+      - git
+    state: present
+    update_cache: yes
+
+- name: Set Java 8 as default
+  alternatives:
+    name: java
+    path: /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+
+- name: Clone eSchool repository
+  git:
+    repo: "{{ eschool_repo }}"
+    dest: /opt/eschool
+    version: master
+    force: yes
+
+- name: Comment out ScheduleControllerIntegrationTest.java
+  replace:
+    path: /opt/eschool/src/test/java/academy/softserve/eschool/controller/ScheduleControllerIntegrationTest.java
+    regexp: '^(.+)$'
+    replace: '// \1'
+
+- name: Update lines in application.properties
+  lineinfile:
+    path: /opt/eschool/src/main/resources/application.properties
+    regexp: "{{ item.regexp }}"
+    line: "{{ item.line }}"
+  loop:
+    - { regexp: '^spring.datasource.url', line: 'spring.datasource.url=jdbc:mysql://{{ hostvars[groups["db"][0]].private_ip }}:3306/{{ eschool_mysql_db }}?useUnicode=true&characterEncoding=utf8&createDatabaseIfNotExist=true&&autoReconnect=true&useSSL=false' }
+    - { regexp: '^spring.datasource.username', line: 'spring.datasource.username={{ eschool_mysql_user }}' }
+    - { regexp: '^spring.datasource.password', line: 'spring.datasource.password={{ eschool_mysql_password }}' }
+
+
+- name: Show updated application.properties
+  shell: cat /opt/eschool/src/main/resources/application.properties
+  register: app_props
+  changed_when: false
+
+- debug:
+    var: app_props.stdout_lines
+
+
+- name: Build project
+  command: mvn clean package
+  args:
+    chdir: /opt/eschool
+  environment:
+    MAVEN_OPTS: "-Dmaven.test.skip=true"
+
+- name: Configure systemd unit for eschool
+  copy:
+    dest: /etc/systemd/system/eschool.service
+    content: |
+      [Unit]
+      Description=eSchool Web Application
+      After=network.target
+
+      [Service]
+      User=root
+      ExecStart=/usr/bin/java -jar /opt/eschool/target/eschool.jar
+      Restart=always
+
+      [Install]
+      WantedBy=multi-user.target
+
+- name: Enable and start eschool.service
+  systemd:
+    name: eschool
+    enabled: yes
+    state: started

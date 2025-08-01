@@ -1,0 +1,7 @@
+# Copy this file to terraform.tfvars and customize values
+# DO NOT commit terraform.tfvars to version control!
+
+# SSH Public Key for VM access (required)
+ssh_public_key = "ssh-rsa AAAAB... your-actual-public-key-here"
+
+

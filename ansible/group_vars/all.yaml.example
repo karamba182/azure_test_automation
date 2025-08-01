@@ -1,0 +1,8 @@
+# Example configuration file for eSchool application
+# Copy this file to all.yaml and update with your actual values
+# DO NOT commit all.yaml with real passwords to version control!
+
+eschool_repo: https://github.com/yurkovskiy/eSchool
+eschool_mysql_user: your_mysql_username_here
+eschool_mysql_password: your_strong_password_here
+eschool_mysql_db: eschool

@@ -1,0 +1,133 @@
+# =====================================================
+# SECURITY - Sensitive Files (NEVER COMMIT THESE!)
+# =====================================================
+# Credentials and Authentication
+azure-sp-credentials.json
+.env
+*.tfvars
+vault_pass.txt
+
+# SSH Keys and Certificates
+eschool_key
+eschool_key.pub
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Terraform State Files (contain sensitive data)
+terraform.tfstate*
+.terraform/
+.terraform.lock.hcl
+
+# Ansible Vault and Secrets
+vault.yaml
+vault.yml
+host_vars/*/vault.yaml
+group_vars/*/vault.yaml
+
+# Ansible configuration files with sensitive data
+ansible/group_vars/all.yaml
+group_vars/all.yaml
+
+# =====================================================
+# Development Environment Files
+# =====================================================
+# IDE and Editor Files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+.vs/
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# =====================================================
+# Build and Runtime Files  
+# =====================================================
+# Java Build Files
+*.class
+*.jar
+*.war
+*.ear
+target/
+build/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+
+# =====================================================
+# Temporary and Log Files
+# =====================================================
+# General Temporary Files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.swp
+*.swo
+*~
+
+# Log Files
+*.log
+logs/
+log/
+
+# Coverage Reports
+*.coverage
+*.coverage.xml
+coverage/
+.nyc_output
+
+# =====================================================
+# Ansible Specific
+# =====================================================
+# Ansible Generated Files
+*.retry
+ansible.cfg
+ansible_collections/
+.ansible/
+
+# Dynamic Inventory
+inventory.ini
+hosts.ini
+
+# =====================================================
+# Other Common Files to Ignore
+# =====================================================
+# Process Files
+*.pid
+
+# Archive Files  
+*.zip
+*.tar.gz
+*.rar
+
+# Database Files
+*.db
+*.sqlite
+*.sqlite3
+
+# Certificates and Keys
+*.csr
+*.der
+*.p7b
+*.p7s

@@ -1,0 +1,10 @@
+- name: Prepare eSchool infrastructure
+  hosts: all
+  become: true
+  vars_files:
+    - group_vars/all.yaml
+  roles:
+    - role: db
+      when: "'db' in group_names"
+    - role: web
+      when: "'web' in group_names"
